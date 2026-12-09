@@ -140,6 +140,7 @@ model AffiliateCommission {
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  payoutItems AffiliatePayoutCommission[]
   @@index([affiliateId, status, createdAt])
 }
 
@@ -152,5 +153,16 @@ model AffiliatePayout {
   note        String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  items       AffiliatePayoutCommission[]
   @@index([affiliateId, status, createdAt])
+}
+
+model AffiliatePayoutCommission {
+  id           String @id @default(cuid())
+  payoutId     String
+  payout       AffiliatePayout @relation(fields: [payoutId], references: [id], onDelete: Cascade)
+  commissionId String
+  commission   AffiliateCommission @relation(fields: [commissionId], references: [id], onDelete: Restrict)
+  @@unique([payoutId, commissionId])
+  @@unique([commissionId])
 }
