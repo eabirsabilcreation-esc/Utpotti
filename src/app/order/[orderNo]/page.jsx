@@ -1,0 +1,1 @@
+import Link from 'next/link';export default async function Page({params}){const {orderNo}=await params;return <section className="wrap"><h1>অর্ডার অনুরোধ পাঠানো হয়েছে</h1><p>অর্ডার নম্বর: <b>{orderNo}</b></p><p>অর্ডার নিশ্চিত হয়েছে কি না জানতে অর্ডার ট্র্যাক করুন।</p><Link className="btn" href="/track-order">অর্ডার ট্র্যাক করুন</Link></section>}
