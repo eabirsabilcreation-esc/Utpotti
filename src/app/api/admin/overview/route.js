@@ -9,7 +9,7 @@ export async function GET() {
       db.product.findMany({ orderBy: { sortOrder: 'asc' } }),
       db.order.findMany({ orderBy: { createdAt: 'desc' }, take: 100, include: { items: true } }),
       db.siteSetting.findMany({ where: { key: { in: ['DELIVERY_INSIDE_RAJSHAHI_BDT', 'DELIVERY_OUTSIDE_RAJSHAHI_BDT'] } } }),
-      db.user.findMany({ where: { role: 'ADMIN' }, select: { id: true, name: true, email: true, createdAt: true }, orderBy: { createdAt: 'asc' } }),
+      db.user.findMany({ where: { role: { in: ['ADMIN', 'SUPER_ADMIN'] } }, select: { id: true, name: true, email: true, createdAt: true }, orderBy: { createdAt: 'asc' } }),
     ]);
     const values = new Map(settings.map((item) => [item.key, item.value]));
     const amount = (value, fallback) => {
