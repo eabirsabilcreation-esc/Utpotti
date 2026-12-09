@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="দানাদার গুড়">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7e8"/><stop offset="1" stop-color="#e9b96b" stop-opacity=".45"/></linearGradient><linearGradient id="jar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b96b"/><stop offset=".55" stop-color="#9b5b25"/><stop offset="1" stop-color="#402515"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<rect width="800" height="560" rx="28" fill="url(#bg)"/>
+<circle cx="400" cy="278" r="220" fill="#e9b96b" opacity=".17"/>
+<ellipse cx="400" cy="468" rx="205" ry="28" fill="#4b2b19" opacity=".18" filter="url(#shadow)"/>
+<path d="M270 175 Q400 135 530 175 L510 410 Q400 450 290 410Z" fill="url(#jar)" stroke="#70421f" stroke-width="9"/>
+<ellipse cx="400" cy="176" rx="130" ry="34" fill="#f7e2bd" stroke="#70421f" stroke-width="9"/>
+<ellipse cx="400" cy="178" rx="108" ry="22" fill="#9b5b25"/>
+<path d="M290 236 Q400 262 510 236" fill="none" stroke="#f7d99d" stroke-width="8" opacity=".45"/>
+<rect x="308" y="284" width="184" height="88" rx="12" fill="#fff5df" opacity=".94"/>
+<text x="400" y="322" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#55351f">উৎপত্তি</text>
+<text x="400" y="353" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#9b5b25">দানাদার</text>
+<path d="M340 155 Q400 135 460 155" fill="none" stroke="#fff" stroke-width="9" opacity=".45" stroke-linecap="round"/>
+<path d="M225 440 Q400 480 575 440" fill="none" stroke="#9c6b38" stroke-width="4" opacity=".25"/>
+</svg>
