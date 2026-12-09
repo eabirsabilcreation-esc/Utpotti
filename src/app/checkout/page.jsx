@@ -18,7 +18,7 @@ export default function CheckoutPage(){
   if(district!=='Rajshahi'&&!area)return setError('আপনার জেলা লিখুন।');
   setBusy(true);
   try{
-   const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...form,area,items:cart.map(x=>({productId:x.productId,quantity:Number(x.quantity)})),paymentMethod:'COD'})});
+   const affiliateCode=localStorage.getItem('utpotti_affiliate_code')||'';const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...form,area,affiliateCode,items:cart.map(x=>({productId:x.productId,quantity:Number(x.quantity)})),paymentMethod:'COD'})});
    const d=await r.json();if(!r.ok)throw Error(d.error||'অর্ডার সম্পন্ন করা যায়নি।');
    localStorage.removeItem('utpotti_cart');router.push('/order/'+encodeURIComponent(d.order.orderNo));
   }catch(e){setError(e.message||'অর্ডার সম্পন্ন করা যায়নি।')}finally{setBusy(false)}
