@@ -47,7 +47,7 @@ export default function Store({ products = [] }) {
         </div>
         {!products.length && <p>এই মুহূর্তে কোনো পণ্য পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>}
       </section>
-      <footer className="site-footer"><b>উৎপত্তি</b><span>বাংলার মাটির মিষ্টি স্বাদ</span><Link href="/track-order">অর্ডার ট্র্যাক করুন</Link></footer>
+      <footer className="site-footer"><b>উৎপত্তি</b><span>বাংলার মাটির মিষ্টি স্বাদ</span><Link href="/track-order">অর্ডার ট্র্যাক করুন</Link><Link href="/affiliate">অ্যাফিলিয়েট প্রোগ্রাম</Link></footer>
     </main>
   );
 }
