@@ -47,7 +47,8 @@ export async function POST(req) {
         return { product, quantity: x.quantity, lineTotalBdt: product.priceBdt * x.quantity };
       });
       const subtotalBdt = lines.reduce((sum, x) => sum + x.lineTotalBdt, 0);
-      const affiliate = input.affiliateCode ? await tx.affiliate.findFirst({ where: { code: input.affiliateCode.toUpperCase(), status: 'ACTIVE' }, select: { id: true } }) : null;
+      const affiliateCandidate = input.affiliateCode ? await tx.affiliate.findFirst({ where: { code: input.affiliateCode.toUpperCase(), status: 'ACTIVE' }, select: { id: true, email: true, phone: true } }) : null;
+      const affiliate = affiliateCandidate && affiliateCandidate.email !== input.email?.trim().toLowerCase() && affiliateCandidate.phone !== input.phone ? affiliateCandidate : null;
       const discountBdt = lines.length >= 4 ? 200 : 0;
       const settingRows = await tx.siteSetting.findMany({
         where: { key: { in: ['DELIVERY_INSIDE_RAJSHAHI_BDT', 'DELIVERY_OUTSIDE_RAJSHAHI_BDT'] } },
