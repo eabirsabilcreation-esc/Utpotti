@@ -122,14 +122,14 @@ export default function AdminPage() {
       <h2>সাম্প্রতিক অর্ডার</h2>
       <div style={{ overflowX: 'auto' }}>
         <table className="admin-table">
-          <thead><tr><th>অর্ডার</th><th>গ্রাহক</th><th>মোট</th><th>অবস্থা</th><th>আপডেট</th></tr></thead>
+          <thead><tr><th>অর্ডার</th><th>গ্রাহক</th><th>মোট</th><th>অবস্থা</th><th>পেমেন্ট</th><th>আপডেট</th></tr></thead>
           <tbody>
             {data.orders.map((order) => (
               <tr key={order.id}>
                 <td>{order.orderNo}</td><td>{order.customerName}<br />{order.phone}</td><td>{money(order.totalBdt)}</td><td>{order.status}</td>
                 <td><select defaultValue={order.status} onChange={(e) => update('/api/admin/orders/' + order.id, { status: e.target.value })}>
                   <option value="PENDING">PENDING</option><option value="CONFIRMED">CONFIRMED</option><option value="PROCESSING">PROCESSING</option><option value="SHIPPED">SHIPPED</option><option value="DELIVERED">DELIVERED</option><option value="CANCELLED">CANCELLED</option>
-                </select></td>
+                </select><select defaultValue={order.paymentStatus} onChange={(e) => update('/api/admin/orders/' + order.id, { paymentStatus: e.target.value })}><option value="UNPAID">UNPAID</option><option value="PENDING">PENDING</option><option value="PAID">PAID</option><option value="FAILED">FAILED</option><option value="REFUNDED">REFUNDED</option></select></td>
               </tr>
             ))}
           </tbody>
