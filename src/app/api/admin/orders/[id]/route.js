@@ -3,15 +3,15 @@ import { admin } from '../../../../../lib/auth';
 import { db } from '../../../../../lib/prisma';
 import { z } from 'zod';
 
-const schema = z.object({ status: z.enum(['PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED']) });
+const schema = z.object({ status: z.enum(['PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED']).optional(), paymentStatus: z.enum(['UNPAID','PENDING','PAID','FAILED','REFUNDED']).optional() }).refine(v=>v.status||v.paymentStatus);
 export async function PATCH(req,{params}) {
   if (!await admin()) return NextResponse.json({error:'অনুমতি নেই'},{status:401});
   try {
-    const {id}=await params, {status}=schema.parse(await req.json());
+    const {id}=await params, changes=schema.parse(await req.json()), status=changes.status;
     const order=await db.$transaction(async tx=>{
       const current=await tx.order.findUnique({where:{id},select:{id:true,affiliateId:true,subtotalBdt:true,discountBdt:true,status:true}});
       if(!current)throw new Error('ORDER_NOT_FOUND');
-      const updated=await tx.order.update({where:{id},data:{status}});
+      const updated=await tx.order.update({where:{id},data:changes});
       if(current.affiliateId && status==='DELIVERED'){
         const amountBdt=Math.floor(Math.max(0,current.subtotalBdt-current.discountBdt)*0.10);
         if(amountBdt>0){
@@ -24,7 +24,7 @@ export async function PATCH(req,{params}) {
           });
         }
       }
-      if(status==='CANCELLED'){
+      if(status==='CANCELLED' || changes.paymentStatus==='REFUNDED'){
         const commission=await tx.affiliateCommission.findUnique({where:{orderId:id}});
         if(commission && commission.status!=='REVERSED'){
           if(commission.status==='PAYOUT_PENDING'){
