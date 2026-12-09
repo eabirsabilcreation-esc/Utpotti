@@ -97,8 +97,7 @@ model OrderItem {
 }
 
 model SiteSetting {
-  id        String   @id @default(cuid())
-  key       String   @unique
+  key       String   @id
   value     String
   updatedAt DateTime @updatedAt
 }
