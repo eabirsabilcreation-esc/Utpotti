@@ -13,6 +13,7 @@ const schema = z.object({
   area: z.string().trim().min(2).max(100),
   notes: z.string().max(500).optional().default(''),
   paymentMethod: z.literal('COD'),
+  affiliateCode: z.string().trim().max(32).optional(),
   items: z.array(z.object({ productId: z.string().min(1), quantity: z.number().int().min(1).max(50) })).min(1).max(20),
 });
 const envInt = (key, fallback) => {
@@ -46,6 +47,7 @@ export async function POST(req) {
         return { product, quantity: x.quantity, lineTotalBdt: product.priceBdt * x.quantity };
       });
       const subtotalBdt = lines.reduce((sum, x) => sum + x.lineTotalBdt, 0);
+      const affiliate = input.affiliateCode ? await tx.affiliate.findFirst({ where: { code: input.affiliateCode.toUpperCase(), status: 'ACTIVE' }, select: { id: true } }) : null;
       const discountBdt = lines.length >= 4 ? 200 : 0;
       const settingRows = await tx.siteSetting.findMany({
         where: { key: { in: ['DELIVERY_INSIDE_RAJSHAHI_BDT', 'DELIVERY_OUTSIDE_RAJSHAHI_BDT'] } },
@@ -69,6 +71,7 @@ export async function POST(req) {
           address: input.address, area: inside ? 'Rajshahi' : input.area, subtotalBdt, discountBdt, deliveryBdt,
           totalBdt: subtotalBdt - discountBdt + deliveryBdt, status: 'PENDING',
           paymentMethod: 'COD', paymentStatus: 'UNPAID', offerApplied: discountBdt > 0, notes: input.notes || null,
+          affiliateId: affiliate?.id || null,
           items: { create: lines.map((x) => ({
             productId: x.product.id, productName: x.product.name, quantity: x.quantity,
             weightGrams: 1000, unitPriceBdt: x.product.priceBdt, lineTotalBdt: x.lineTotalBdt,
