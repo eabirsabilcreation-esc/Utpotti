@@ -116,6 +116,7 @@ model Affiliate {
   clicks       AffiliateClick[]
   commissions  AffiliateCommission[]
   payouts      AffiliatePayout[]
+  adjustments  AffiliateAdjustment[]
   @@index([status, createdAt])
 }
 
@@ -153,6 +154,7 @@ model AffiliatePayout {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   items       AffiliatePayoutCommission[]
+  adjustments AffiliateAdjustment[]
   @@index([affiliateId, status, createdAt])
 }
 
@@ -164,4 +166,18 @@ model AffiliatePayoutCommission {
   commission   AffiliateCommission @relation(fields: [commissionId], references: [id], onDelete: Restrict)
   @@unique([payoutId, commissionId])
   @@unique([commissionId])
+}
+
+model AffiliateAdjustment {
+  id          String   @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  orderId     String   @unique
+  amountBdt   Int
+  reason      String
+  status      String   @default("PENDING")
+  payoutId    String?
+  payout      AffiliatePayout? @relation(fields: [payoutId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  @@index([affiliateId, status, createdAt])
 }
