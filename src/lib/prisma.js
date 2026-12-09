@@ -1,0 +1,1 @@
+import {PrismaClient} from '@prisma/client';const g=globalThis;export const db=g.utpottiDb||new PrismaClient({log:['error']});if(process.env.NODE_ENV!=='production')g.utpottiDb=db;
