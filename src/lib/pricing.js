@@ -1,0 +1,1 @@
+export function calc(lines){const subtotalBdt=lines.reduce((s,x)=>s+x.priceBdt*x.quantity,0);const distinct=new Set(lines.filter(x=>x.weightGrams===1000&&x.quantity>=1).map(x=>x.productId));const offerApplied=distinct.size>=4,discountBdt=offerApplied?200:0;return {subtotalBdt,discountBdt,offerApplied,totalBeforeDeliveryBdt:subtotalBdt-discountBdt}}
