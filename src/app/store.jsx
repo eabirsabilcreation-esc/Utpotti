@@ -40,7 +40,7 @@ export default function Store({ products = [] }) {
         <div className="product-grid">
           {products.map((p, i) => (
             <article className="product-card" key={p.id}>
-              <div className={'product-art art-' + (i + 1)} aria-hidden="true"><span>উৎপত্তি</span></div>
+              <div className="product-art"><img src={p.imageUrl || ("/products/" + p.slug + ".svg")} alt={p.name} loading="lazy" /></div>
               <div className="product-info"><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><strong>{money(p.priceBdt)} <small>/ কেজি</small></strong><button onClick={() => add(p)} disabled={!p.active}>ব্যাগে যোগ করুন</button></div></div>
             </article>
           ))}
