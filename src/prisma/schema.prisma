@@ -74,6 +74,7 @@ model Order {
   items         OrderItem[]
   affiliateId   String?
   affiliate     Affiliate?     @relation(fields: [affiliateId], references: [id], onDelete: SetNull)
+  commissions   AffiliateCommission[]
 
   @@index([phone, createdAt])
   @@index([status, createdAt])
