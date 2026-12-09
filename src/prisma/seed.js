@@ -24,7 +24,7 @@ async function main() {
   ]) {
     await db.siteSetting.upsert({
       where: { key },
-      update: { value },
+      update: {},
       create: { key, value },
     });
   }
