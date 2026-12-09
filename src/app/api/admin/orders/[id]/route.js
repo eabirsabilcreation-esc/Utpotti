@@ -17,11 +17,11 @@ export async function PATCH(req,{params}) {
         if(amountBdt>0){
           const prior=await tx.affiliateCommission.findUnique({where:{orderId:id}});
           if(prior?.status==='REVERSED')throw new Error('COMMISSION_ALREADY_REVERSED');
-          await tx.affiliateCommission.upsert({
-            where:{orderId:id},
-            create:{affiliateId:current.affiliateId,orderId:id,amountBdt,status:'APPROVED'},
-            update:{amountBdt,status:'APPROVED'},
-          });
+          if(!prior){
+            await tx.affiliateCommission.create({
+              data:{affiliateId:current.affiliateId,orderId:id,amountBdt,status:'APPROVED'},
+            });
+          }
         }
       }
       if(status==='CANCELLED' || changes.paymentStatus==='REFUNDED'){
