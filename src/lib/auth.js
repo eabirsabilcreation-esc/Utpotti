@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { SignJWT, jwtVerify } from 'jose';
+import { db } from './prisma';
 
 const key = () => {
   if (!process.env.AUTH_SECRET) throw new Error('AUTH_SECRET missing');
@@ -23,7 +24,12 @@ export async function admin() {
     const token = (await cookies()).get('utpotti_session')?.value;
     if (!token) return null;
     const payload = (await jwtVerify(token, key())).payload;
-    return ['ADMIN', 'SUPER_ADMIN'].includes(payload.role) ? payload : null;
+    if (!['ADMIN', 'SUPER_ADMIN'].includes(payload.role)) return null;
+    if (payload.adminId) {
+      const account = await db.user.findUnique({ where: { id: payload.adminId }, select: { id: true, role: true, email: true } });
+      if (!account || account.role !== payload.role || account.email !== payload.email) return null;
+    }
+    return payload;
   } catch {
     return null;
   }
