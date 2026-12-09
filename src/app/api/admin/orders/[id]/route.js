@@ -27,6 +27,13 @@ export async function PATCH(req,{params}) {
       if(status==='CANCELLED' || changes.paymentStatus==='REFUNDED'){
         const commission=await tx.affiliateCommission.findUnique({where:{orderId:id}});
         if(commission && commission.status!=='REVERSED'){
+          if(commission.status==='PAID'){
+            await tx.affiliateAdjustment.upsert({
+              where:{orderId:id},
+              create:{affiliateId:commission.affiliateId,orderId:id,amountBdt:-commission.amountBdt,reason:'Delivered order cancelled or refunded'},
+              update:{amountBdt:-commission.amountBdt,status:'PENDING',payoutId:null},
+            });
+          }
           if(commission.status==='PAYOUT_PENDING'){
             const links=await tx.affiliatePayoutCommission.findMany({where:{commissionId:commission.id},select:{payoutId:true}});
             for(const link of links){
