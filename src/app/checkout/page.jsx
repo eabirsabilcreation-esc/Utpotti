@@ -10,7 +10,7 @@ export default function CheckoutPage(){
  const subtotal=useMemo(()=>cart.reduce((s,x)=>s+Number(x.priceBdt||0)*Number(x.quantity||0),0),[cart]);
  const discount=new Set(cart.filter(x=>Number(x.quantity)>0).map(x=>x.productId)).size>=4?200:0;
  const area=district==='Rajshahi'?'Rajshahi':otherDistrict.trim();
- const delivery=district==='Rajshahi'?deliveryRates.insideRajshahi:deliveryRates.outsideRajshahi;
+ const normalizedArea=area.toLocaleLowerCase('bn-BD').replace(/[\\s-]+/g,'');const isRajshahi=district==='Rajshahi'||['rajshahi','rajshahidistrict','রাজশাহী','রাজশাহিজেলা'].includes(normalizedArea);const delivery=isRajshahi?deliveryRates.insideRajshahi:deliveryRates.outsideRajshahi;
  function change(e){setForm({...form,[e.target.name]:e.target.value})}
  async function submit(e){
   e.preventDefault();setError('');
