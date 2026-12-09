@@ -72,6 +72,10 @@ model Order {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   items         OrderItem[]
+  affiliateId   String?
+  affiliate     Affiliate?     @relation(fields: [affiliateId], references: [id], onDelete: SetNull)
+  commissions   AffiliateCommission[]
+  adjustments   AffiliateAdjustment[]
 
   @@index([phone, createdAt])
   @@index([status, createdAt])
@@ -94,8 +98,88 @@ model OrderItem {
 }
 
 model SiteSetting {
-  id        String   @id @default(cuid())
-  key       String   @unique
+  key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+model Affiliate {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  code         String   @unique
+  status       String   @default("ACTIVE")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+  clicks       AffiliateClick[]
+  commissions  AffiliateCommission[]
+  payouts      AffiliatePayout[]
+  adjustments  AffiliateAdjustment[]
+  @@index([status, createdAt])
+}
+
+model AffiliateClick {
+  id          String   @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+  visitorHash String
+  createdAt   DateTime @default(now())
+  @@index([affiliateId, createdAt])
+  @@index([affiliateId, visitorHash])
+}
+
+model AffiliateCommission {
+  id          String   @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  orderId     String   @unique
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  amountBdt   Int
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  payoutItems AffiliatePayoutCommission[]
+  @@index([affiliateId, status, createdAt])
+}
+
+model AffiliatePayout {
+  id          String   @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  amountBdt   Int
+  status      String   @default("REQUESTED")
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  items       AffiliatePayoutCommission[]
+  adjustments AffiliateAdjustment[]
+  @@index([affiliateId, status, createdAt])
+}
+
+model AffiliatePayoutCommission {
+  id           String @id @default(cuid())
+  payoutId     String
+  payout       AffiliatePayout @relation(fields: [payoutId], references: [id], onDelete: Cascade)
+  commissionId String
+  commission   AffiliateCommission @relation(fields: [commissionId], references: [id], onDelete: Restrict)
+  @@unique([payoutId, commissionId])
+  @@unique([commissionId])
+}
+
+model AffiliateAdjustment {
+  id          String   @id @default(cuid())
+  affiliateId String
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Restrict)
+  orderId     String   @unique
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  amountBdt   Int
+  reason      String
+  status      String   @default("PENDING")
+  payoutId    String?
+  payout      AffiliatePayout? @relation(fields: [payoutId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  @@index([affiliateId, status, createdAt])
 }

@@ -28,3 +28,24 @@ Never commit real environment values or secrets.
 
 ## Before launch
 Set actual stock, configure admin security, add owned/licensed product images, complete database reconciliation, integrate payment providers, configure OTP, and run end-to-end tests.
+
+
+## Affiliate system (development branch)
+
+- Affiliate signup: `/affiliate`
+- Referral link: `/ref/CODE`
+- Commission: 10% of product subtotal after offer discount; delivery is excluded.
+- Commission is approved only when an order is marked DELIVERED.
+- Cancellation/refund reverses unpaid commissions; if a commission was already paid, a negative ledger adjustment offsets future payouts.
+- Payout requests require at least BDT 500 net approved balance and are manually approved by Admin.
+- Admin screens: `/admin/team` (Supreme Admin only) and `/admin/affiliates`.
+
+## Database migration warning
+
+The affiliate models are additive. Before using affiliate signup, checkout attribution, commissions or payouts against the live database:
+1. Take a Neon database snapshot/backup.
+2. Verify the existing live schema against `prisma/schema.prisma`.
+3. Review and apply `prisma/manual-migrations/20261209_affiliate_system.sql`.
+4. Run authenticated end-to-end tests in Preview before Production release.
+
+The migration is intentionally manual; no production database migration is executed during build/deploy.

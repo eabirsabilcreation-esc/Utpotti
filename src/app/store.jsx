@@ -40,14 +40,14 @@ export default function Store({ products = [] }) {
         <div className="product-grid">
           {products.map((p, i) => (
             <article className="product-card" key={p.id}>
-              <div className={'product-art art-' + (i + 1)} aria-hidden="true"><span>উৎপত্তি</span></div>
-              <div className="product-info"><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><strong>{money(p.priceBdt)} <small>/ কেজি</small></strong><button onClick={() => add(p)} disabled={!p.active}>ব্যাগে যোগ করুন</button></div></div>
+              <div className="product-art"><img src={p.imageUrl || ("/products/" + p.slug + ".svg")} alt={p.name} loading="lazy" /></div>
+              <div className="product-info"><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><strong>{money(p.priceBdt)} <small>/ কেজি</small></strong><button onClick={() => add(p)} disabled={!p.active || p.stock <= 0}>{p.stock > 0 ? 'ব্যাগে যোগ করুন' : 'স্টক আসছে'}</button></div></div>
             </article>
           ))}
         </div>
         {!products.length && <p>এই মুহূর্তে কোনো পণ্য পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>}
       </section>
-      <footer className="site-footer"><b>উৎপত্তি</b><span>বাংলার মাটির মিষ্টি স্বাদ</span><Link href="/track-order">অর্ডার ট্র্যাক করুন</Link></footer>
+      <footer className="site-footer"><b>উৎপত্তি</b><span>বাংলার মাটির মিষ্টি স্বাদ</span><Link href="/track-order">অর্ডার ট্র্যাক করুন</Link><Link href="/affiliate">অ্যাফিলিয়েট প্রোগ্রাম</Link></footer>
     </main>
   );
 }

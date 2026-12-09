@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server';
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { db } from '../../../../lib/prisma';
+export async function POST(req){try{const {code,visitorId}=z.object({code:z.string().min(4).max(32),visitorId:z.string().min(12).max(100)}).parse(await req.json());const affiliate=await db.affiliate.findUnique({where:{code:code.toUpperCase()},select:{id:true,status:true}});if(!affiliate||affiliate.status!=='ACTIVE')return NextResponse.json({ok:false});const visitorHash=createHash('sha256').update(visitorId).digest('hex');await db.affiliateClick.create({data:{affiliateId:affiliate.id,visitorHash}});return NextResponse.json({ok:true})}catch(e){if(e?.issues)return NextResponse.json({error:'Invalid request'},{status:400});return NextResponse.json({error:'Tracking unavailable'},{status:503})}}

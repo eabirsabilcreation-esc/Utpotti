@@ -1,0 +1,4 @@
+'use client';
+import {useEffect} from 'react';
+import {useParams,useRouter} from 'next/navigation';
+export default function ReferralPage(){const {code}=useParams(),router=useRouter();useEffect(()=>{if(!code)return;const normalized=String(code).toUpperCase();try{localStorage.setItem('utpotti_affiliate_code',normalized);let visitorId=localStorage.getItem('utpotti_visitor_id');if(!visitorId){visitorId=crypto.randomUUID();localStorage.setItem('utpotti_visitor_id',visitorId)}fetch('/api/affiliate/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:normalized,visitorId})}).catch(()=>{})}catch{}router.replace('/#products')},[code,router]);return <main className="wrap"><h1>রেফারেল লিংক যাচাই হচ্ছে…</h1><p>আপনাকে উৎপত্তির পণ্যের পাতায় নিয়ে যাওয়া হচ্ছে।</p></main>}
