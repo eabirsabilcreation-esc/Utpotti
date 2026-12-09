@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';export async function POST(){return NextResponse.json({error:'Nagad official merchant credentials না থাকায় অনলাইন পেমেন্ট চালু নয়।'},{status:503})}
