@@ -90,7 +90,7 @@ export default function AdminPage() {
 
   return (
     <main className="wrap">
-      <h1>উৎপত্তি · অ্যাডমিন ড্যাশবোর্ড</h1>
+      <h1>উৎপত্তি · অ্যাডমিন ড্যাশবোর্ড</h1>\n      <p><a href="/admin/team">Admin Team</a> · <a href="/admin/affiliates">Affiliate Management</a></p>
       <p>পণ্য, অর্ডার ও ডেলিভারি ব্যবস্থাপনা</p>
       {error && <p role="alert">{error}</p>}
       <section className="admin-card" style={{ maxWidth: 'none' }}>
