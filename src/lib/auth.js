@@ -28,3 +28,23 @@ export async function admin() {
     return null;
   }
 }
+
+export async function affiliateSession() {
+  try {
+    const token = (await cookies()).get('utpotti_affiliate')?.value;
+    if (!token) return null;
+    const payload = (await jwtVerify(token, key())).payload;
+    return payload.role === 'AFFILIATE' && typeof payload.affiliateId === 'string' ? payload : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function setAffiliateSession(payload) {
+  const token = await new SignJWT({ ...payload, role: 'AFFILIATE' })
+    .setProtectedHeader({ alg: 'HS256' }).setIssuedAt().setExpirationTime('30d').sign(key());
+  (await cookies()).set('utpotti_affiliate', token, {
+    httpOnly: true, secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax', path: '/', maxAge: 2592000,
+  });
+}
