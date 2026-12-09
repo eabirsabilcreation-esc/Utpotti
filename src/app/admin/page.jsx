@@ -126,10 +126,9 @@ export default function AdminPage() {
           <tbody>
             {data.orders.map((order) => (
               <tr key={order.id}>
-                <td>{order.orderNo}</td><td>{order.customerName}<br />{order.phone}</td><td>{money(order.totalBdt)}</td><td>{order.status}</td>
-                <td><select defaultValue={order.status} onChange={(e) => update('/api/admin/orders/' + order.id, { status: e.target.value })}>
+                <td>{order.orderNo}</td><td>{order.customerName}<br />{order.phone}</td><td>{money(order.totalBdt)}</td><td><select defaultValue={order.status} onChange={(e) => update('/api/admin/orders/' + order.id, { status: e.target.value })}>
                   <option value="PENDING">PENDING</option><option value="CONFIRMED">CONFIRMED</option><option value="PROCESSING">PROCESSING</option><option value="SHIPPED">SHIPPED</option><option value="DELIVERED">DELIVERED</option><option value="CANCELLED">CANCELLED</option>
-                </select><select defaultValue={order.paymentStatus} onChange={(e) => update('/api/admin/orders/' + order.id, { paymentStatus: e.target.value })}><option value="UNPAID">UNPAID</option><option value="PENDING">PENDING</option><option value="PAID">PAID</option><option value="FAILED">FAILED</option><option value="REFUNDED">REFUNDED</option></select></td>
+                </select></td><td><select defaultValue={order.paymentStatus} onChange={(e) => update('/api/admin/orders/' + order.id, { paymentStatus: e.target.value })}><option value="UNPAID">UNPAID</option><option value="PENDING">PENDING</option><option value="PAID">PAID</option><option value="FAILED">FAILED</option><option value="REFUNDED">REFUNDED</option></select></td>
               </tr>
             ))}
           </tbody>
