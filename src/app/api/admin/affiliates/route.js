@@ -1,0 +1,4 @@
+import { NextResponse } from 'next/server';
+import { admin } from '../../../../lib/auth';
+import { db } from '../../../../lib/prisma';
+export async function GET(){if(!await admin())return NextResponse.json({error:'অনুমতি নেই'},{status:401});try{const [affiliates,payouts]=await Promise.all([db.affiliate.findMany({select:{id:true,name:true,email:true,phone:true,code:true,status:true,createdAt:true,_count:{select:{clicks:true,orders:true}}},orderBy:{createdAt:'desc'}}),db.affiliatePayout.findMany({include:{affiliate:{select:{name:true,email:true}},items:true},orderBy:{createdAt:'desc'},take:100})]);return NextResponse.json({affiliates,payouts})}catch{return NextResponse.json({error:'Affiliate data unavailable'},{status:503})}}
