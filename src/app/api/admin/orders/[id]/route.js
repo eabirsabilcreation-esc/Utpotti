@@ -41,7 +41,7 @@ export async function PATCH(req,{params}) {
               if(payout?.status==='REQUESTED'){
                 await tx.affiliatePayout.update({where:{id:payout.id},data:{status:'REJECTED',note:'Order cancelled; commission reversed.'}});
                 const related=await tx.affiliatePayoutCommission.findMany({where:{payoutId:payout.id},select:{commissionId:true}});
-                await tx.affiliateCommission.updateMany({where:{id:{in:related.map(x=>x.commissionId)},status:'PAYOUT_PENDING'},data:{status:'APPROVED'}});
+                await tx.affiliateCommission.updateMany({where:{id:{in:related.map(x=>x.commissionId)},status:'PAYOUT_PENDING'},data:{status:'APPROVED'}});\n                await tx.affiliateAdjustment.updateMany({where:{payoutId:payout.id,status:'APPLIED'},data:{status:'PENDING',payoutId:null}});
               }
             }
           }
